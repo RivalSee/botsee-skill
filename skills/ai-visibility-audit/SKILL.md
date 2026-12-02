@@ -17,9 +17,13 @@ Audit a site's AI search visibility with BotSee, identify terminology gaps, and 
 
 **Requires:** BotSee plugin installed (`/botsee` skill available)
 
+**Related skills:** `search-console-harvest` picks more pages to improve from Google Search Console data. `answer-engine-audit` checks that AI crawlers can read the site. Each works on its own; run them before step 5 to widen the page list.
+
 ## Workflow
 
 ### 1. Set Up BotSee Site
+
+If the site already exists (`/botsee list-sites`), skip to step 3.
 
 ```
 /botsee create-site <site>
@@ -87,6 +91,11 @@ Edit only text strings in the landing page template. No layout or structural cha
 
 Insert missing keywords into existing copy rather than rewriting sections. Keep changes minimal. Present the proposed changes to the user before editing.
 
-### 7. Verify & Ship
+### 7. Verify & Ship as a Pull Request
 
-Compile to verify no syntax errors. Commit and push when the user approves.
+1. Run the project's own checks (compile, tests, lint).
+2. Create a branch named `ai-visibility/<YYYY-MM-DD>` in a new git worktree branched from the repo's up-to-date default branch (`git -C <repo> worktree add -b ai-visibility/<YYYY-MM-DD> <path> origin/<default>`), never in the user's existing checkout, which may hold uncommitted work. Commit there.
+3. Push only that branch: `git push origin HEAD:refs/heads/ai-visibility/<YYYY-MM-DD>`.
+4. Open a PR listing each change with its evidence, plus problems found but not fixed.
+
+Never push to the default branch and never merge the PR. The user reviews and merges. If the `ai-visibility/<YYYY-MM-DD>` branch already exists from a related skill run today, add commits to it instead of opening a second PR.
