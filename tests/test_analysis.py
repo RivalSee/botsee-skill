@@ -61,6 +61,19 @@ class AnalysisTest(unittest.TestCase):
                 botsee.cmd_analyze(args)
             self.assertEqual(api.call_count, 1)
 
+    def test_list_analyses_handles_null_models(self):
+        args = SimpleNamespace(
+            site_uuid="site", limit=None, cursor=None, persona_uuid=None,
+            model=None, from_time=None, to_time=None,
+        )
+        analysis = {"uuid": "a1", "status": "completed", "models": None, "started_at": "2026-01-01T00:00:00Z"}
+        output = io.StringIO()
+        with patch.object(botsee, "require_user_config", return_value={"api_key": "test"}), \
+                patch.object(botsee, "api_call", return_value=({"analyses": [analysis]}, 200)), \
+                contextlib.redirect_stdout(output):
+            botsee.cmd_list_analyses(args)
+        self.assertIn("a1", output.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

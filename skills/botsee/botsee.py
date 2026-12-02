@@ -1798,7 +1798,7 @@ def cmd_list_analyses(args):
     print(f"Analysis runs for site {site_uuid}:\n")
     for analysis in analyses:
         status_emoji = "✓" if analysis["status"] == "completed" else "⋯"
-        models_str = ", ".join(analysis.get("models", []))
+        models_str = ", ".join(analysis.get("models") or [])
         print(f"{status_emoji} {analysis['uuid']}")
         print(f"   Status: {analysis['status']}")
         print(f"   Models: {models_str}")
