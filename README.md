@@ -748,6 +748,13 @@ Run a complete AI visibility audit — analyze how AI search engines see a site,
 
 The `/ai-visibility-audit` skill automates this entire workflow. Install the plugin to use it.
 
+### Related Skills
+
+Two more skills ship with the plugin. Each works on its own and ends by opening a pull request for you to review; neither needs BotSee credits.
+
+- `/search-console-harvest` finds pages Google ranks at positions 4-20 and edits their copy to state the queries they already rank for. Needs `gcloud` and Search Console access.
+- `/answer-engine-audit` checks that AI crawlers can read the site (robots.txt, llms.txt, raw HTML, structured data, sitemaps) and fixes small problems.
+
 ## Configuration Management
 
 ### Config Files

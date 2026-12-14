@@ -2,6 +2,21 @@
 
 All notable changes to the BotSee Claude Code Plugin are documented here.
 
+## [Unreleased]
+
+### Added
+
+- `search-console-harvest` skill: `gsc_harvest.py` ranks striking-distance pages (average position 4-20) from Google Search Console with their top queries, then guides surgical copy changes. `--all` covers every verified property; `--site-map` tags each page with the local repo that serves it
+- `answer-engine-audit` skill: checks AI crawler access in robots.txt, llms.txt, raw-HTML copy, titles, headings, JSON-LD, canonicals, sitemaps and internal links, and fixes small problems
+
+### Changed
+
+- `ai-visibility-audit` now ships changes as a pull request on an `ai-visibility/<date>` branch, never to the default branch, and reuses an existing BotSee site
+
+### Fixed
+
+- `list-analyses` crashed when the API returned `models: null` for an analysis
+
 ## [0.3.4] - 2026-10-09
 
 ### Added
